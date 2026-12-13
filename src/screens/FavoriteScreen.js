@@ -73,7 +73,32 @@ export default function FavoriteScreen() {
       >
         <Text style={{ color: "#fff" }}>Go back</Text>
       </TouchableOpacity>
-    
+
+      <FlatList
+        data={favoriteRecipesList}
+        contentContainerStyle={styles.listContentContainer}
+        keyExtractor={(item) => String(item.idFood)}
+        renderItem={({ item }) => (
+          <TouchableOpacity
+            style={styles.cardContainer}
+            onPress={() =>
+              item.recipeName
+                ? navigation.navigate("RecipeDetail", { ...item })
+                : navigation.navigate("CustomRecipesScreen", { recipe: item })
+            }
+          >
+            <Image
+              source={{ uri: item.recipeImage || item.image }}
+              style={styles.recipeImage}
+            />
+            <Text style={styles.recipeTitle}>
+              {(item.recipeName || item.title || "").length > 20
+                ? (item.recipeName || item.title).slice(0, 20) + "..."
+                : item.recipeName || item.title}
+            </Text>
+          </TouchableOpacity>
+        )}
+      />
     </>
   );
 }
